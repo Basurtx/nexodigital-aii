@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexo Digital AI | Crea y prueba la web de tu negocio en 30 segundos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --wa: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 3rem; }
+
+    header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.5px; color: var(--primary); font-size: 1.05rem; }
+    .tag { font-size: 0.75rem; background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 0.25rem 0.6rem; border-radius: 99px; font-weight: 600; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+
+    .hero { text-align: center; margin-bottom: 2rem; }
+    .hero h1 { font-size: 1.75rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+
+    .step-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .colors { display: flex; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .color-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
+    }
+
+    .phone-frame {
+      background: #111111;
+      border: 2px solid #475569;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .phone-bar {
+      background: #1e293b;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+    .prev-header {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #262626;
+    }
+    .prev-logo { font-weight: 800; font-size: 1rem; text-transform: uppercase; }
+    .prev-mini-btn { padding: 0.35rem 0.7rem; border-radius: 5px; font-size: 0.75rem; font-weight: 700; color: #000; }
+    .prev-hero { padding: 1.75rem 1rem; text-align: center; }
+    .prev-hero h2 { font-size: 1.35rem; margin-bottom: 0.4rem; color: #fff; }
+    .prev-hero p { font-size: 0.85rem; color: #a3a3a3; margin-bottom: 1.1rem; }
+    .prev-wa {
+      display: inline-block;
+      background: var(--wa);
+      color: #000;
+      font-weight: 800;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .prev-services { padding: 1rem; background: #161616; }
+    .prev-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0.8rem;
+      background: #1f1f1f;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .pkg-option {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pkg-option.active { border-color: var(--primary); background: rgba(56, 189, 248, 0.08); }
+    .pkg-name { font-weight: 700; font-size: 0.95rem; }
+    .pkg-desc { font-size: 0.8rem; color: var(--muted); }
+    .pkg-price { font-weight: 800; color: var(--primary); font-size: 1rem; white-space: nowrap; margin-left: 0.5rem; }
+
+    .cta-order {
+      width: 100%;
+      background: var(--wa);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; }
+    footer { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">NEXO DIGITAL AI</div>
+    <div class="tag">Simulador en vivo</div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Mira cómo se vería la página web de tu negocio hoy mismo</h1>
+      <p>Deja de perder clientes en Google Maps y evita responder los mismos precios todo el día por WhatsApp. Personaliza tu muestra abajo.</p>
+    </div>
+
+    <div class="step-box">
+      <div class="step-title">1. Personaliza tu muestra gratis</div>
+      
+      <label for="bizName">Nombre de tu negocio</label>
+      <input type="text" id="bizName" placeholder="Ej. Barbería El Patrón" oninput="updatePreview()" />
+
+      <label for="bizType">Giro de tu negocio</label>
+      <select id="bizType" onchange="updatePreview()">
+        <option value="barberia">Barbería / Peluquería</option>
+        <option value="estetica">Estética / Salón de Uñas</option>
+        <option value="comida">Restaurante / Snacks / Cafetería</option>
+        <option value="taller">Taller Mecánico / Servicios</option>
+      </select>
+
+      <label for="bizPhone">Tu WhatsApp de atención (10 dígitos)</label>
+      <input type="tel" id="bizPhone" placeholder="Ej. 6621234567" />
+
+      <label>Elige el color principal de tu marca</label>
+      <div class="colors">
+        <button type="button" class="color-btn" style="background:#d4af37;" onclick="setColor('#d4af37', 'Dorado')"></button>
+        <button type="button" class="color-btn" style="background:#ef4444;" onclick="setColor('#ef4444', 'Rojo')"></button>
+        <button type="button" class="color-btn" style="background:#38bdf8;" onclick="setColor('#38bdf8', 'Azul')"></button>
+        <button type="button" class="color-btn" style="background:#10b981;" onclick="setColor('#10b981', 'Esmeralda')"></button>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-title">2. Así lo verán tus clientes en su celular</div>
+      <div class="phone-frame">
+        <div class="phone-bar" id="prev-url">tunegocio.github.io</div>
+        <div class="prev-header">
+          <div class="prev-logo" id="prev-logo" style="color:#d4af37;">TU NEGOCIO</div>
+          <div class="prev-mini-btn" id="prev-btn-top" style="background:#d4af37;">Agendar</div>
+        </div>
+        <div class="prev-hero">
+          <h2 id="prev-headline">Tu mejor corte, sin esperar horas en la silla</h2>
+          <p>Consulta precios, horarios y ubicación exacta en un clic.</p>
+          <div class="prev-wa">Reservar por WhatsApp</div>
+        </div>
+        <div class="prev-services" id="prev-list">
+          <div class="prev-item"><span>Corte Clásico / Fade</span><strong style="color:#d4af37;">$180 MXN</strong></div>
+          <div class="prev-item"><span>Arreglo de Barba</span><strong style="color:#d4af37;">$140 MXN</strong></div>
+          <div class="prev-item"><span>Paquete Completo</span><strong style="color:#d4af37;">$280 MXN</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-title">3. Solicita la activación de tu página</div>
+      
+      <div class="pkg-option active" onclick="selectPkg(this, 'Básico ($1,499 MXN)')">
+        <div>
+          <div class="pkg-name">Paquete Básico (Pago único)</div>
+          <div class="pkg-desc">Página móvil, lista de precios, horarios, mapa y botón directo a WhatsApp.</div>
+        </div>
+        <div class="pkg-price">$1,499</div>
+      </div>
+
+      <div class="pkg-option" onclick="selectPkg(this, 'Presencia Plus ($1,999 MXN)')">
+        <div>
+          <div class="pkg-name">Presencia Plus (Pago único)</div>
+          <div class="pkg-desc">Todo lo anterior + galería de trabajos reales y catálogo ampliado.</div>
+        </div>
+        <div class="pkg-price">$1,999</div>
+      </div>
+
+      <div class="pkg-option" onclick="selectPkg(this, 'Solicitudes ($2,499 MXN)')">
+        <div>
+          <div class="pkg-name">Paquete Solicitudes (Pago único)</div>
+          <div class="pkg-desc">Todo lo anterior + formulario organizado de citas y cotizaciones.</div>
+        </div>
+        <div class="pkg-price">$2,499</div>
+      </div>
+
+      <button class="cta-order" onclick="sendOrder()">Solicitar activación (Sin pagar aún)</button>
+      <div class="note">No se te cobra nada aquí. Revisamos tu solicitud y te confirmamos disponibilidad para iniciar con el 50% de anticipo.</div>
+    </div>
+
+    <footer>
+      <p><strong>Nexo Digital AI</strong> — Soluciones web para negocios locales</p>
+      <p style="margin-top:0.3rem;">Contacto directo: <a href="mailto:basurtx.victor@gmail.com">basurtx.victor@gmail.com</a> | WhatsApp: 662 296 4102</p>
+    </footer>
+  </div>
+
+  <script>
+    const MI_WHATSAPP = "5216622964102";
+
+    let currentColor = "#d4af37";
+    let currentColorName = "Dorado";
+    let currentPkg = "Básico ($1,499 MXN)";
+
+    const templates = {
+      barberia: {
+        headline: "Tu mejor corte, sin esperar horas en la silla",
+        items: [
+          ["Corte Clásico / Fade", "$180 MXN"],
+          ["Arreglo de Barba", "$140 MXN"],
+          ["Paquete Completo", "$280 MXN"]
+        ]
+      },
+      estetica: {
+        headline: "Realza tu estilo con atención personalizada",
+        items: [
+          ["Gelish / Uñas Acrílicas", "$320 MXN"],
+          ["Corte y Peinado", "$250 MXN"],
+          ["Diseño de Ceja", "$150 MXN"]
+        ]
+      },
+      comida: {
+        headline: "Menú digital rápido y pedidos directos a tu mesa o casa",
+        items: [
+          ["Platillo Especial de la Casa", "$145 MXN"],
+          ["Combo Pareja + Bebidas", "$260 MXN"],
+          ["Orden para Llevar", "$110 MXN"]
+        ]
+      },
+      taller: {
+        headline: "Diagnóstico honesto y cotizaciones rápidas por WhatsApp",
+        items: [
+          ["Afinación Mayor", "$1,250 MXN"],
+          ["Revisión de Frenos", "$450 MXN"],
+          ["Escaneo por Computadora", "$300 MXN"]
+        ]
+      }
+    };
+
+    function setColor(hex, name) {
+      currentColor = hex;
+      currentColorName = name;
+      document.getElementById("prev-logo").style.color = hex;
+      document.getElementById("prev-btn-top").style.background = hex;
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const rawName = document.getElementById("bizName").value.trim();
+      const name = rawName || "TU NEGOCIO";
+      const type = document.getElementById("bizType").value;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "") || "tunegocio";
+
+      document.getElementById("prev-logo").textContent = name;
+      document.getElementById("prev-url").textContent = slug + ".github.io";
+      document.getElementById("prev-headline").textContent = templates[type].headline;
+
+      const listHtml = templates[type].items.map(item =>
+        `<div class="prev-item"><span>${item[0]}</span><strong style="color:${currentColor};">${item[1]}</strong></div>`
+      ).join("");
+      document.getElementById("prev-list").innerHTML = listHtml;
+    }
+
+    function selectPkg(el, pkgText) {
+      document.querySelectorAll(".pkg-option").forEach(box => box.classList.remove("active"));
+      el.classList.add("active");
+      currentPkg = pkgText;
+    }
+
+    function sendOrder() {
+      const name = document.getElementById("bizName").value.trim() || "No especificado";
+      const typeSelect = document.getElementById("bizType");
+      const typeText = typeSelect.options[typeSelect.selectedIndex].text;
+      const phone = document.getElementById("bizPhone").value.trim() || "No especificado";
+
+      const msg = `Hola Nexo Digital AI, probé el simulador y quiero activar mi página:\n\n` +
+                  `• Negocio: ${name}\n` +
+                  `• Giro: ${typeText}\n` +
+                  `• Paquete: ${currentPkg}\n` +
+                  `• Color elegido: ${currentColorName}\n` +
+                  `• WhatsApp del negocio: ${phone}\n\n` +
+                  `Quedo pendiente de su autorización y datos de pago para iniciar.`;
+
+      const url = `https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
